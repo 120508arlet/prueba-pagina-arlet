@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Producción y Operaciones - Restaurante</title>
+    <style>
+        :root {
+            --primary-color: #d35400; /* Naranja cálido para gastronomía */
+            --secondary-color: #c0392b; /* Rojo profundo */
+            --accent-color: #27ae60; /* Verde lima para frescura */
+            --dark-color: #2c3e50;
+            --light-color: #fdfefe;
+            --bg-color: #f4f6f6;
+            --border-color: #bdc3c7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: var(--light-color);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--primary-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px double var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            border-left: 5px solid var(--primary-color);
+            padding-left: 15px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Tablas Estilizadas */
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--light-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            text-transform: uppercase;
+            font-weight: bold;
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #e5e8e8;
+            color: #34495e;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9ebea;
+        }
+
+        tr:hover {
+            background-color: #f2d7d5;
+            transition: background-color 0.3s ease;
+        }
+
+        .category-row {
+            background-color: var(--dark-color) !important;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .category-row td {
+            color: white !important;
+            padding: 8px;
+        }
+
+        /* Listas y Recetas */
+        ul {
+            margin-bottom: 20px;
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            position: relative;
+            list-style-type: square;
+        }
+
+        .recipe-card {
+            background: #fdf5e6;
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .recipe-card h4 {
+            color: var(--dark-color);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Alertas e instrucciones especiales */
+        .alert-box {
+            background-color: #e8f8f5;
+            border: 1px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            color: #117864;
+        }
+
+        /* Organigrama / Diagrama de Flujo (Página 5) */
+        .diagram-section {
+            background-color: #fcf3cf;
+            border: 2px dashed #f39c12;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .grid-diagram {
+            display: table;
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: separate;
+            border-spacing: 15px;
+        }
+
+        .diagram-row {
+            display: table-row;
+        }
+
+        .diagram-card {
+            display: table-cell;
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            vertical-align: top;
+            border-top: 4px solid var(--dark-color);
+            width: 33.33%;
+        }
+
+        .diagram-card.chef { border-top-color: #e74c3c; }
+        .diagram-card.admin { border-top-color: #3498db; }
+        .diagram-card.service { border-top-color: #f1c40f; }
+
+        .badge {
+            background: var(--dark-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .diagram-card h5 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            text-transform: uppercase;
+        }
+
+        .diagram-card p {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            text-align: center;
+            margin: 0;
+        }
+
+        /* Desglose de tareas */
+        .task-list {
+            margin-top: 20px;
+        }
+
+        .task-item {
+            background: #f4f6f6;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border-left: 4px solid var(--dark-color);
+        }
+
+        .task-item h4 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #95a5a6;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Manual de Operaciones y Producción</h1>
+            <p>Estandarización, Gestión de Cocina y Control de Calidad</p>
+        </header>
+
+        <h2>1. Selección de Productos e Inventario</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Proveedor</th>
+                        <th>Perecederos / Insumos</th>
+                        <th>Precio (MXN)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>PILGRIMS</td><td>POLLO</td><td>$1,900</td></tr>
+                    <tr><td>LA RANITA</td><td>JITOMATE</td><td>$30</td></tr>
+                    <tr><td>LA RANITA</td><td>APIO</td><td>$33</td></tr>
+                    <tr><td>LA RANITA</td><td>PIÑA</td><td>$50</td></tr>
+                    <tr><td>LA RANITA</td><td>SANDIA</td><td>$59</td></tr>
+                    <tr><td>LA RANITA</td><td>LIMON</td><td>$12</td></tr>
+                    <tr><td>LA RANITA</td><td>CEBOLLA</td><td>$12</td></tr>
+                    <tr><td>LA RANITA</td><td>PEPINO</td><td>$89</td></tr>
+                    <tr><td>LA RANITA</td><td>HUEVO</td><td>$85</td></tr>
+                    <tr><td>LA RANITA</td><td>TORTILLA</td><td>$27</td></tr>
+                    
+                    <tr class="category-row">
+                        <td colspan="3">No Perecederos / Especias</td>
+                    </tr>
+                    
+                    <tr><td>LA RANITA</td><td>CHILE ANCHO</td><td>$87</td></tr>
+                    <tr><td>LA RANITA</td><td>CHILE PASIA</td><td>$125</td></tr>
+                    <tr><td>LA RANITA</td><td>AJO EN POLVO</td><td>$50</td></tr>
+                    <tr><td>LA RANITA</td><td>PIMIENTA EN POLVO</td><td>$46</td></tr>
+                    <tr><td>LA RANITA</td><td>TOMILLO</td><td>$95</td></tr>
+                    <tr><td>LA RANITA</td><td>ROMERO</td><td>$75</td></tr>
+                    <tr><td>LA RANITA</td><td>OREGANO</td><td>$80</td></tr>
+                    <tr><td>LA RANITA</td><td>PAPRIKA</td><td>-</td></tr>
+                    <tr><td>LA RANITA</td><td>CEBOLLA EN POLVO</td><td>$64</td></tr>
+                    <tr><td>LA RANITA</td><td>HOJA DE LAUREL</td><td>$120</td></tr>
+                    <tr><td>LA RANITA</td><td>COMINO MOLIDO</td><td>$46</td></tr>
+                    <tr><td>LA RANITA</td><td>AJONJOLIN</td><td>$76</td></tr>
+                    <tr><td>LA RANITA</td><td>ALMENDRAS</td><td>$94</td></tr>
+                    <tr><td>LA RANITA</td><td>CACAHUATE</td><td>$90</td></tr>
+                    
+                    <tr class="category-row">
+                        <td colspan="3">Insumos de Bodega</td>
+                    </tr>
+                    
+                    <tr><td>Mas bodega</td><td>MOSTAZA</td><td>$129</td></tr>
+                    <tr><td>Mas bodega</td><td>MIEL</td><td>$144</td></tr>
+                    <tr><td>Mas bodega</td><td>ACEITE DE OLIVA</td><td>$178</td></tr>
+                    <tr><td>Mas bodega</td><td>VINAGRE</td><td>$112</td></tr>
+                    <tr><td>Mas bodega</td><td>SALSA DE SOYA</td><td>$154</td></tr>
+                    <tr><td>Mas bodega</td><td>VINAGRE DE ARROZ</td><td>$126</td></tr>
+                    <tr><td>Mas bodega</td><td>CHILE CHIPOTLE</td><td>$245</td></tr>
+                    <tr><td>Mas bodega</td><td>HARINA</td><td>$18</td></tr>
+                    <tr><td>Mas bodega</td><td>PAN MOLIDO</td><td>$27</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>2. Producir y Almacenar</h2>
+        <p><strong>Producción de los platillos:</strong> Para producir los platillos, primero se deberán seleccionar los ingredientes que serán usados de manera exacta para garantizar la rentabilidad y el sabor uniforme.</p>
+        
+        <div class="recipe-card">
+            <h4>Ejemplo de Ficha Técnica: "Pollo Empanizado"</h4>
+            <p><strong>Ingredientes obligatorios:</strong></p>
+            <ul>
+                <li>1 pollo en trozos.</li>
+                <li>100 gramos de harina de trigo.</li>
+                <li>180 gramos de agua.</li>
+                <li>1 cucharadita de pimentón.</li>
+                <li>1 cucharadita de ajo en polvo.</li>
+                <li>Pan rallado (cantidad necesaria).</li>
+                <li>Aceite de girasol (para freír).</li>
+            </ul>
+        </div>
+
+        <h3>Preparación y Buenas Prácticas</h3>
+        <p>Se deberán de tener listos todos los utensilios que deberán ser usados. Deben estar completamente <strong>limpios</strong> para empezar con la preparación, evitando en todo momento mezclar utensilios de alimentos ya hechos con los que no están cocidos (Prevención de Contaminación Cruzada). También se debe tener presente que la cocción al final de la preparación debe ser la correcta.</p>
+        
+        <h3>Preparación del Platillo (Montaje)</h3>
+        <p>En esta etapa se debe armar el plato por completo, se agregan los acompañamientos correspondientes. <em>Ejemplo: en los nuggets se agregarán los aderezos de forma estética y ordenada.</em></p>
+
+        <h3>Almacenamiento de Platillos</h3>
+        <div class="alert-box">
+            <strong>Refrigeración Crítica:</strong> Si algún alimento o preparación no se sirve inmediatamente, debe guardarse en refrigeración a una temperatura estrictamente entre <strong>0 °C y 4 °C</strong>. Los alimentos deben colocarse en recipientes limpios y correctamente tapados.
+        </div>
+        
+        <p><strong>Separación de Alimentos:</strong> Los alimentos cocidos deben guardarse separados de los alimentos crudos para evitar de manera estricta la contaminación cruzada. También se deben etiquetar con la fecha de preparación para controlar su tiempo de almacenamiento.</p>
+        
+        <p><strong>Rotación de Alimentos (Método PEPS):</strong> Se aplica rigurosamente el método <strong>PEPS (Primero en Entrar, Primero en Salir)</strong>, lo que significa que los alimentos que se guardaron primero deben utilizarse antes que los más recientes para garantizar la frescura.</p>
+        
+        <p><strong>Conservación de Alimentos Calientes:</strong> Cuando los platillos ya están preparados para el servicio en línea o buffet, deben mantenerse a una temperatura adecuada para conservar su calidad y sanidad. Los alimentos calientes se mantienen aproximadamente a <strong>60 °C o más</strong> hasta el momento de servirlos.</p>
+
+        <h2>3. Diagrama de Flujo y Estructura Organizacional</h2>
+        <p>Flujo operativo, competencias clave y líneas de mando del personal del establecimiento representado visualmente:</p>
+        
+        <div class="diagram-section">
+            <div class="grid-diagram">
+                <div class="diagram-row">
+                    <div class="diagram-card chef">
+                        <span class="badge">Nivel 5</span>
+                        <h5>Chef Ejecutivo</h5>
+                        <p>Aumentar la eficiencia operativa, mantener la calidad del producto y asegurar la rentabilidad del menú.</p>
+                    </div>
+                    <div class="diagram-card admin">
+                        <span class="badge">Nivel 4</span>
+                        <h5>Administrador</h5>
+                        <p>Desarrollo de la formación interna y tener capacidad de liderazgo bajo presión.</p>
+                    </div>
+                    <div class="diagram-card admin">
+                        <span class="badge">Nivel 3</span>
+                        <h5>Contador / Control</h5>
+                        <p>Se centra en controlar el volumen de ventas, flujo de caja, gestión de inventario y nómina en tiempo real.</p>
+                    </div>
+                </div>
+                <div class="diagram-row">
+                    <div class="diagram-card chef">
+                        <span class="badge">Nivel 6</span>
+                        <h5>Chef Mano Derecha</h5>
+                        <p>Eficiencia y velocidad en la cocina, mantener consistencia del producto y gestionar al personal de cocina.</p>
+                    </div>
+                    <div class="diagram-card service">
+                        <span class="badge">Sala</span>
+                        <h5>Capitán de Meseros</h5>
+                        <p>Concentrado en la velocidad, eficiencia operativa, control de calidad y liderazgo del equipo en sala.</p>
+                    </div>
+                    <div class="diagram-card admin">
+                        <span class="badge">Nivel 2</span>
+                        <h5>Sub Gerente / Gerente</h5>
+                        <p>Liderar operaciones diarias, supervisar personal de cocina, limpieza y meseros. Puente clave con la gerencia alta.</p>
+                    </div>
+                </div>
+                <div class="diagram-row">
+                    <div class="diagram-card chef">
+                        <span class="badge">Nivel 7</span>
+                        <h5>Chef Parti</h5>
+                        <p>Velocidad, consistencia y eficiencia absoluta en estaciones específicas de preparación.</p>
+                    </div>
+                    <div class="diagram-card service">
+                        <span class="badge">Nivel 8</span>
+                        <h5>Anfitrión (Hostess)</h5>
+                        <p>Gestionar la experiencia del cliente desde que entra, asegurando rapidez, orden y limpieza.</p>
+                    </div>
+                    <div class="diagram-card service">
+                        <span class="badge">Nivel 10</span>
+                        <h5>Lava Platos / Clean</h5>
+                        <p>Higiene rápida y constante: recepción, raspado, remojo, lavado y desinfección industrial.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2>4. Desglose de Tareas y Responsabilidades</h2>
+        <div class="task-list">
+            <div class="task-item">
+                <h4>1. Dueño</h4>
+                <p>Es el máximo responsable del restaurante, encargado de definir la estrategia general, la rentabilidad financiera y el posicionamiento de la marca.</p>
+            </div>
+            <div class="task-item">
+                <h4>2. Gerente</h4>
+                <p>Máximo responsable de la operación diaria. Asegura la rapidez del servicio, la calidad máxima de los alimentos y la satisfacción absoluta del cliente.</p>
+            </div>
+            <div class="task-item">
+                <h4>3. Sub Gerente</h4>
+                <p>Encargado de supervisar las operaciones diarias, el personal y la atención al cliente para asegurar la eficiencia y el cumplimiento de los estándares de marca.</p>
+            </div>
+            <div class="task-item">
+                <h4>4. Contador</h4>
+                <p>Control estricto de costos, gestión diaria de efectivo, control exhaustivo de inventarios y cumplimiento fiscal buscando maximizar la rentabilidad.</p>
+            </div>
+            <div class="task-item">
+                <h4>5. Administrador</h4>
+                <p>Control de procesos operativos generales, compras estratégicas y soporte administrativo global del negocio.</p>
+            </div>
+            <div class="task-item">
+                <h4>6. Chef Ejecutivo</h4>
+                <p>Liderar la estrategia culinaria, enfocándose en la estandarización de recetas, la eficiencia operativa y mantener los costos de alimentos en el rango correcto.</p>
+            </div>
+            <div class="task-item">
+                <h4>7. Chef Mano Derecha (Sous Chef)</h4>
+                <p>Segundo al mando en cocina. Responsable de dirigir la operación diaria, supervisar al personal de cocina y asegurar la calidad y velocidad de cada platillo que sale al comedor.</p>
+            </div>
+            <div class="task-item">
+                <h4>8. Anfitrión (Hostess)</h4>
+                <p>Encargado de recibir al cliente con amabilidad y calidez, gestionar de forma óptima la asignación de mesas, controlar las listas de espera y resolver dudas iniciales.</p>
+            </div>
+            <div class="task-item">
+                <h4>9. Capitán de Meseros</h4>
+                <p>Supervisa de manera directa la operación de la sala, garantiza la rapidez, fluidez y la calidad del servicio que otorga cada mesero a su cargo.</p>
+            </div>
+            <div class="task-item">
+                <h4>10. Meseros / Garroteros</h4>
+                <p>Se encargan de hacer más rápida y eficiente la atención, la toma de comandas, el servicio de alimentos y la limpieza inmediata de las mesas de los clientes.</p>
+            </div>
+            <div class="task-item">
+                <h4>11. Lava Platos (Steward)</h4>
+                <p>Mantener una operación continua en cocina. Asegura la higiene profunda de los utensilios, la vajilla y los equipos de cocina de alto volumen.</p>
+            </div>
+            <div class="task-item">
+                <h4>12. Personal de Limpieza</h4>
+                <p>Desinfectar áreas de trabajo, limpiar pisos del local, mantener impecables los baños, gestionar los residuos correctamente y limpiar el comedor general.</p>
+            </div>
+        </div>
+
+        <h2>5. Calendario y Cronograma</h2>
+        <p><em>Estructura operativa de turnos semanales y asignaciones especiales basadas en proyecciones de ventas e inventario cíclico.</em></p>
+
+        <h2>6. Fichas de Materiales y Recetario de Producción</h2>
+        
+        <div class="recipe-card" style="border-left-color: var(--primary-color);">
+            <h4>1. Tostadas de Tinga</h4>
+            <p><strong>Materia Prima (Ingredientes):</strong></p>
+            <ul>
+                <li>Tostadas de maíz.</li>
+                <li>Pechuga de pollo deshebrada.</li>
+                <li>Jitomate, Cebolla y Ajo.</li>
+                <li>Chile chipotle en adobo.</li>
+                <li>Aceite vegetal, Sal y Pimienta.</li>
+                <li>Lechuga picada, Crema y Queso fresco o rallado.</li>
+                <li>Aguacate en rebanadas.</li>
+            </ul>
+            <p><strong>Materiales y Equipos de Producción:</strong> Gas o electricidad para cocción, recipientes para mezcla, cuchillos profesionales, tabla para picar, sartenes u ollas hondas, espátulas o cucharones, envases o platos para servir.</p>
+        </div>
+
+        <div class="recipe-card" style="border-left-color: var(--primary-color);">
+            <h4>2. Nuggets de Pollo</h4>
+            <p><strong>Materia Prima (Ingredientes):</strong></p>
+            <ul>
+                <li>Pechuga de pollo molida o en trozos pequeños.</li>
+                <li>Huevo, Pan molido y Harina de trigo.</li>
+                <li>Ajo en polvo y Cebolla en polvo.</li>
+                <li>Sal y Pimienta.</li>
+                <li>Aceite para freír.</li>
+            </ul>
+            <p><strong>Materiales y Equipos de Producción:</strong> Sartén o freidora industrial, bowl para mezcla, charolas, pinzas de cocina, papel absorbente, recipientes para empaque.</p>
+        </div>
+
+        <div class="recipe-card" style="border-left-color: var(--primary-color);">
+            <h4>3. Pollo Rostizado</h4>
+            <p><strong>Materia Prima (Ingredientes):</strong></p>
+            <ul>
+                <li>Pollo entero limpio.</li>
+                <li>Sal y Pimienta.</li>
+                <li>Ajo.</li>
+                <li>Jugo de limón o naranja.</li>
+                <li>Aceite o mantequilla.</li>
+                <li>Paprika o chile en polvo.</li>
+                <li>Hierbas aromáticas (romero, tomillo o laurel).</li>
+            </ul>
+            <p><strong>Materiales y Equipos de Producción:</strong> Horno rostizador especializado de alta capacidad, charolas de retención de jugos, ganchos de sujeción.</p>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Sistema de Gestión Operativa - Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pepe el Pollo - El auténtico sabor</title>
+    <style>
+        /* Estilos Generales y Paleta de Colores */
+        :root {
+            --naranja-principal: #E65100;
+            --rojo-pepe: #C62828;
+            --amarillo-toque: #FBC02D;
+            --gris-claro: #F9F9F9;
+            --texto-oscuro: #2D2D2D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--texto-oscuro);
+            background-color: #ffffff;
+            line-height: 1.6;
+            scroll-behavior: smooth; /* Suaviza el salto al dar clic en los enlaces internos */
+        }
+
+        /* Barra de Navegación */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--naranja-principal);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo span {
+            color: var(--rojo-pepe);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--texto-oscuro);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--naranja-principal);
+        }
+
+        .btn-gmail-nav {
+            background-color: #DB4437;
+            color: white !important;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: background-color 0.3s !important;
+        }
+
+        .btn-gmail-nav:hover {
+            background-color: #C53929 !important;
+        }
+
+        /* Sección Misión y Visión */
+        .mision-vision-container {
+            background: linear-gradient(135deg, var(--naranja-principal) 0%, var(--rojo-pepe) 100%);
+            color: #ffffff;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .mv-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .mv-box {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .mv-box:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .mv-box h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--amarillo-toque);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mv-box p {
+            font-size: 1.15rem;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        /* Sección de Recetas */
+        .marcas-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .marcas-section h2 {
+            font-size: 2.2rem;
+            color: var(--naranja-principal);
+            margin-bottom: 10px;
+        }
+
+        .marcas-section .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .marcas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .marca-card {
+            background: var(--gris-claro);
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .marca-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .marca-imagen {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: block;
+            object-fit: cover;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Botón para abrir páginas individuales */
+        .btn-receta {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: var(--naranja-principal);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-receta:hover {
+            background-color: var(--rojo-pepe);
+        }
+
+        /* Sección de Compromiso y Calidad */
+        .sustentabilidad {
+            background-color: var(--gris-claro);
+            padding: 80px 20px;
+        }
+
+        .sustentabilidad-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .sustentabilidad-texto {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .sustentabilidad-texto h2 {
+            font-size: 2.2rem;
+            color: var(--naranja-principal);
+            margin-bottom: 20px;
+        }
+
+        .sustentabilidad-texto span {
+            color: #2E7D32;
+            font-weight: bold;
+        }
+
+        .sustentabilidad-imagen-container {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .sustentabilidad-img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Redes Sociales y Códigos QR */
+        .redes-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .redes-section h2 {
+            font-size: 2.2rem;
+            color: var(--rojo-pepe);
+            margin-bottom: 10px;
+        }
+
+        .redes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .qr-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .qr-img {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 15px;
+            display: block;
+            object-fit: contain;
+        }
+
+        .qr-card h4 {
+            font-size: 1.2rem;
+            color: var(--texto-oscuro);
+            margin-bottom: 5px;
+        }
+
+        /* Formulario de Contacto */
+        .contacto-section {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .contacto-section h2 {
+            font-size: 2.2rem;
+            color: var(--naranja-principal);
+            margin-bottom: 10px;
+        }
+
+        .contacto-section p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .contacto-form {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--texto-oscuro);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--naranja-principal);
+        }
+
+        .btn-enviar {
+            display: block;
+            width: 100%;
+            background-color: #DB4437;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-enviar:hover {
+            background-color: #C53929;
+        }
+
+        .gmail-directo {
+            display: inline-block;
+            margin-top: 20px;
+            color: #DB4437;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .gmail-directo:hover {
+            text-decoration: underline;
+        }
+
+        /* Pie de Página */
+        footer {
+            background-color: #1A1A1A;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--amarillo-toque);
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado / Barra de Navegación -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="logo-pepe-el-pollo.png" alt="Logo-Pepe-el-Pollo" class="logo-img"> 
+                PEPE EL POLLO<span>.</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#">Misión y Visión</a></li>
+                <li><a href="#recetas">Nuestro menu</a></li>
+                <li><a href="#redes">Redes Sociales</a></li>
+                <li><a href="tabla-arlet.html">Mi Empresa</a></li>
+                <li><a href="recursos-humanos.html">Recursos Humanos</a></li>
+                <li><a href="produccion.html">Producción</a></li>
+                <li><a href="#contacto" class="btn-gmail-nav">Escríbenos por Gmail</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Sección Misión y Visión -->
+    <section class="mision-vision-container">
+        <div class="mv-grid">
+            <div class="mv-box">
+                <h2>Misión</h2>
+                <p>Somos un equipo dedicado a la comercialización de una amplia variedad de platillos a base de pollo, que van desde las combinaciones más clásicas hasta las más innovadoras. Nuestros productos se distinguen por su alta calidad, aportando proteína de excelente valor nutricional, vitaminas del complejo B (especialmente niacina y B6) y minerales esenciales para una alimentación equilibrada. Asimismo, para nosotros es fundamental brindar un servicio eficiente y cordial, orientado a satisfacer plenamente las necesidades y expectativas de nuestro cliente.</p>
+            </div>
+            <div class="mv-box">
+                <h2>Visión</h2>
+                <p>Buscamos expandirnos a nuevos mercados, llevando nuestra variedad de platillos junto con innovadoras ofertas y productos que respondan a las necesidades de nuestros clientes. Aspiramos a consolidarnos como un restaurante reconocido por su excelente calidad, sabor y compromiso con el servicio.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Recetas -->
+    <section class="marcas-section" id="recetas">
+        <h2>Nuestras Recetas Exclusivas</h2>
+        <p class="subtitle">Descubre los secretos culinarios tradicionales e innovadores de Pepe</p>
+        <div class="marcas-grid">
+            <div class="marca-card">
+                <div>
+                    <img src="pollo-empanizado.jpg" alt="Receta Pollo empanizado" class="marca-imagen">
+                    <h3>pollo empanizado</h3>
+                    <p>Marinado en cítricos y hierbas aromáticas, asado lentamente a las brasas para un toque ahumado perfecto.</p>
+                </div>
+                <a href="pollo-empanizado.html" class="btn-receta">Ver Receta Completa</a>
+            </div>
+
+            <div class="marca-card">
+                <div>
+                    <img src="alitas-de-pollo-a-la-parilla.jpg" alt="alitas de pollo a la parilla" class="marca-imagen">
+                    <h3>alitas de pollo a la parilla </h3>
+                    <p>Bañado en una fina mezcla artesanal de chiles secos y especias que realzan su jugosidad con el picor ideal.</p>
+                </div>
+                <a href="alitas-de-pollo-a-la-parilla.html" class="btn-receta">Ver Receta Completa</a>
+            </div>
+
+            <div class="marca-card">
+                <div>
+                    <img src="alitas-de-pollo-en-salsa" alt="alitas de pollo en salsa" class="marca-imagen">
+                    <h3>alitas de pollo en salsa</h3>
+                    <p>Nuestra receta secreta de empanizado dorado, crujiente por fuera y sazonado uniformemente hasta el hueso.</p>
+                </div>
+                <a href="alitas-de-pollo-en-salsa.html" class="btn-receta">Ver Receta Completa</a>
+            </div>
+
+            <div class="marca-card">
+                <div>
+                    <img src="pollo-rostizado-comida.jpg" alt="pollo rostizado comida " class="marca-imagen">
+                    <h3>pollo rostizado</h3>
+                    <p>El complemento ideal: desde nuestro clásico arroz sazonado hasta frijoles charros preparados con la receta de la abuela.</p>
+                </div>
+                <a href="pollo-rostizado.html" class="btn-receta">Ver Receta Completa</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Compromiso y Calidad -->
+    <section class="sustentabilidad">
+        <div class="sustentabilidad-container">
+            <div class="sustentabilidad-texto">
+                <h2>Del Campo a tu Mesa <span>(100% Mexicano)</span></h2>
+                <p>En <strong>Pepe el Pollo</strong> nos preocupamos por la comunidad. Por eso, el 100% de nuestros pollos provienen de granjas locales que cumplen con los más estrictos estándares de bienestar animal. Así aseguramos frescura absoluta todos los días mientras impulsamos la economía local.</p>
+            </div>
+            <div class="sustentabilidad-imagen-container">
+                <img src="pollo-fresco.jpg" alt="¡Pollo fresco del día, nunca congelado!" class="sustentabilidad-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Redes Sociales -->
+    <section class="redes-section" id="redes">
+        <h2>Síguenos en Redes Sociales</h2>
+        <p>Escanea nuestros códigos QR para conocer promociones, videos de recetas y más.</p>
+        <div class="redes-grid">
+            <div class="qr-card">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://www.facebook.com" alt="QR Facebook" class="qr-img">
+                <h4>Facebook</h4>
+                <p>Mantente al tanto de nuestros sorteos y sucursales.</p>
+            </div>
+
+            <div class="qr-card">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://www.instagram.com" alt="QR Instagram" class="qr-img">
+                <h4>Instagram</h4>
+                <p>Mira fotos exclusivas de nuestras mejores recetas diarias.</p>
+            </div>
+
+            <div class="qr-card">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://www.whatsapp.com" alt="QR TikTok" class="qr-img">
+                <h4>TikTok / WhatsApp</h4>
+                <p>¡Videos rápidos de cocina y pedidos directos en un scan!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Contacto -->
+    <section class="contacto-section" id="contacto">
+        <h2>Ponte en Contacto</h2>
+        <p>¿Tienes dudas, comentarios o quieres hacer un pedido grande? Escríbenos directamente a nuestro correo institucional.</p>
+        <form class="contacto-form" action="mailto:tu-correo@gmail.com" method="GET" enctype="text/plain">
+            <div class="form-group">
+                <label for="nombre">Tu Nombre:</label>
+                <input type="text" id="nombre" name="subject" placeholder="Ej. Juan Pérez" required>
+            </div>
+            <div class="form-group">
+                <label for="mensaje">¿En qué te podemos ayudar?:</label>
+                <textarea id="mensaje" name="body" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+            </div>
+            <button type="submit" class="btn-enviar">Redactar Correo en Gmail</button>
+        </form>
+        <a href="mailto:tu-correo@gmail.com?subject=Contacto%20Desde%20Web" class="gmail-directo">
+            O envíanos un correo directo a: tu-correo@gmail.com
+        </a>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer>
+        <div class="footer-links">
+            <a href="#contacto">Contacto</a>
+            <a href="#">Términos y Condiciones</a>
+            <a href="#">Aviso de Privacidad</a>
+            <a href="mailto:tu-correo@gmail.com">Soporte Gmail</a>
+        </div>
+        <p>&copy; 2026 Pepe el Pollo S.A. de C.V. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
